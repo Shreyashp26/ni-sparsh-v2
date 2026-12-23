@@ -91,7 +91,7 @@ export function App() {
         const text = await transcribe(audio);
         setNote("");
         if (text) await send(text); else { setMood("idle"); setNote("I did not catch that."); }
-      } catch (e) { setMood("error"); setNote("Voice input failed: " + (e instanceof Error ? e.message : String(e))); setTimeout(() => setMood("idle"), 2000); }
+      } catch (e) { setMood("error"); setNote("Voice input failed: " + (e instanceof Error ? e.message : String(e)) + ". The first use needs internet to download the speech model once."); setTimeout(() => setMood("idle"), 2000); }
       return;
     }
     try {
