@@ -99,8 +99,8 @@ export class MacPlatform implements Platform {
 
 function translate(e: unknown): never {
   const s = String((e as { stderr?: string }).stderr ?? e);
-  if (/not allowed to send keystrokes|not allowed assistive|-1719|-25211/.test(s)) throw new PermissionError("macOS blocked that. Open System Settings, Privacy and Security, Accessibility, and switch Rizzy on.");
-  if (/-1743|not authorized to send Apple events|-600/.test(s)) throw new PermissionError("macOS blocked that. Open System Settings, Privacy and Security, Automation, and allow Rizzy to control that app.");
-  if (/could not create image|screen recording|cannot run/i.test(s)) throw new PermissionError("macOS blocked the screenshot. Open System Settings, Privacy and Security, Screen Recording, and switch Rizzy on.");
+  if (/not allowed to send keystrokes|not allowed assistive|-1719|-25211/.test(s)) throw new PermissionError("macOS blocked that. Open System Settings, Privacy and Security, Accessibility, and switch on the app you started Rizzy from. It is listed as Electron (or Terminal if you used npm run serve). Then quit and reopen it.");
+  if (/-1743|not authorized to send Apple events|-600/.test(s)) throw new PermissionError("macOS blocked that. Open System Settings, Privacy and Security, Automation, and allow Electron (or Terminal) to control that app.");
+  if (/could not create image|screen recording|cannot run/i.test(s)) throw new PermissionError("macOS blocked the screenshot. Open System Settings, Privacy and Security, Screen Recording, and switch on the app you started Rizzy from. It is listed as Electron (or Terminal if you used npm run ask or serve). Then quit and reopen it.");
   throw e instanceof Error ? e : new Error(s);
 }
