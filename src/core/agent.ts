@@ -4,11 +4,14 @@ import { homedir } from "node:os";
 import { randomUUID } from "node:crypto";
 import type { Platform } from "../platform/types";
 import { DEFAULT_OUT_DIR } from "./docs";
+import { PermissionError } from "../platform/mac";
 import { planWithLlm, type LlmEnv, type Turn } from "./llm";
 import { ReminderStore, type Reminder } from "./reminders";
 import { looksLikeQuestion, matchRules, type Plan } from "./rules";
 import { toolByName, type ToolCall, type ToolContext } from "./tools";
 
+/** `user` is the person (voice, the app, Siri). `mcp` is another program, such as Claude: it can never say yes for the user. */
+export type Channel = "user" | "mcp";
 export type Source = "rules" | "ollama" | "gemini" | "system";
 export type Reply = {
   say: string;
@@ -75,13 +78,13 @@ export class Agent {
     return c;
   }
 
-  async handle(input: string): Promise<Reply> {
+  async handle(input: string, channel: Channel = "user"): Promise<Reply> {
     const text = input.trim().slice(0, 1000);
     if (!text) return { say: "I did not catch that.", source: "system", ran: [] };
     const now = this.ctx.now();
 
     // A pending question gets first look at the answer.
-    if (this.pending) {
+    if (this.pending && channel === "user") {
       const p = this.pending;
       this.pending = null;
       if (now.getTime() > p.expires) { /* too old: treat this as a new command */ }
@@ -102,6 +105,13 @@ export class Agent {
     }
     if (!plan.calls.length) return this.remember(text, { say: plan.reply || "Okay.", source, ran: [] });
     return this.remember(text, await this.execute(plan.calls, false, source, plan.reply));
+  }
+
+  /** Runs one named tool for another program (the Claude connector). Risky tools wait for the user's yes. */
+  async runTool(name: string, args: Record<string, unknown>): Promise<Reply> {
+    const r = await this.execute([{ tool: name, args }], false, "system");
+    this.audit({ via: "mcp", tool: name, pending: r.pending?.summary, ran: r.ran });
+    return r;
   }
 
   private remember(user: string, r: Reply): Reply {
@@ -134,7 +144,7 @@ export class Agent {
         said.push(r.say);
         if (!r.ok) break;
       } catch (e) {
-        said.push("Something went wrong while doing that.");
+        said.push(e instanceof PermissionError ? e.message : "Something went wrong while doing that.");
         this.audit({ run: this.redact(c), error: e instanceof Error ? e.message : String(e) });
         break;
       }
