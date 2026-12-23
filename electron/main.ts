@@ -48,7 +48,7 @@ function createWindow() {
     width: 1100, height: 720, minWidth: 760, minHeight: 520,
     backgroundColor: "#060a13", title: "Rizzy",
     titleBarStyle: process.platform === "darwin" ? "hiddenInset" : "default",
-    webPreferences: { preload: join(here, "preload.cjs"), contextIsolation: true, nodeIntegration: false, sandbox: true },
+    webPreferences: { preload: join(here, "preload.cjs"), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: true },
   });
   // The page may only talk to this app. Open nothing else inside it.
   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
