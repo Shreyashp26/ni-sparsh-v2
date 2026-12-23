@@ -144,6 +144,7 @@ export class Agent {
         said.push(r.say);
         if (!r.ok) break;
       } catch (e) {
+        if (process.env.RIZZY_DEBUG) console.error(e);
         said.push(e instanceof PermissionError ? e.message : "Something went wrong while doing that.");
         this.audit({ run: this.redact(c), error: e instanceof Error ? e.message : String(e) });
         break;
