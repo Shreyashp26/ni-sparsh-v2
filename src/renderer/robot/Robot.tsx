@@ -36,7 +36,7 @@ export function Robot({ mood, level, className }: Props) {
   useEffect(() => {
     const el = host.current!;
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25)); // sharper than this costs a lot of heat for little gain
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.8;
     renderer.setClearColor(0x060a13, 1);
@@ -126,7 +126,7 @@ export function Robot({ mood, level, className }: Props) {
     // glow
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.7, 0.5, 0.8);
+    const bloom = new UnrealBloomPass(new THREE.Vector2(128, 128), 0.7, 0.5, 0.8);
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
 
@@ -154,9 +154,15 @@ export function Robot({ mood, level, className }: Props) {
     let face: Face = DEFAULT_FACE;
     let raf = 0, last = performance.now() / 1000, t = 0, yaw = 0, pitch = 0, frames = 0;
     const tint = new THREE.Color();
+    let lastDraw = 0;
     const loop = () => {
       raf = requestAnimationFrame(loop);
       const now = performance.now() / 1000;
+      // Draw 24 times a second when calm, 40 when Rizzy is talking or listening. Skip entirely when hidden.
+      if (document.hidden || !document.hasFocus() && moodRef.current === "idle" && frames > 3) { last = now; return; }
+      const calm = moodRef.current === "idle";
+      if (now - lastDraw < (calm ? 1 / 24 : 1 / 40)) return;
+      lastDraw = now;
       const dt = Math.min(0.05, now - last); last = now; t += dt;
       face = stepFace(face, targetFor(moodRef.current, t, levelRef.current?.()), dt);
 
