@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -31,6 +32,11 @@ describe("documents", () => {
     const xml = await (await JSZip.loadAsync(buf)).file("word/document.xml")!.async("string");
     expect(xml).toContain("My title");
     expect(xml).toContain("Second line");
+  });
+  it("writes an empty spreadsheet when no content is given", async () => {
+    const p = join(tmp(), "empty.xlsx");
+    await writeXlsx(p, "Budget", []);
+    expect(existsSync(p)).toBe(true);
   });
   it("writes an xlsx that reads back, with numbers kept as numbers and formulas neutralised", async () => {
     const p = join(tmp(), "a.xlsx");

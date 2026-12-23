@@ -106,12 +106,14 @@ export function App() {
 
   useEffect(() => window.rizzy?.onToggleListen?.(() => { void toggleMic(); }), [toggleMic]);
 
+  // ?mood=thinking pins the face to one mood in the browser demo (used for the README pictures).
+  const pinned = !isDesktop() ? (new URLSearchParams(window.location.search).get("mood") as Mood | null) : null;
   const level = useCallback(() => (listening ? micLevel.current?.() : undefined), [listening]);
 
   return (
     <div className="h-full grid grid-cols-1 md:grid-cols-[minmax(320px,1fr)_minmax(380px,460px)] bg-[#060a13]">
       <section className="relative min-h-0 drag">
-        <Robot mood={mood} level={level} className="absolute inset-0" />
+        <Robot mood={pinned ?? mood} level={level} className="absolute inset-0" />
         <div className="absolute top-4 left-5 flex items-center gap-2 nodrag select-none">
           <span className="text-lg font-semibold tracking-wide">Rizzy</span>
           <span className="text-[11px] px-2 py-0.5 rounded-full border border-cyan-400/30 text-cyan-200/80">{isDesktop() ? "on this Mac" : "demo, nothing touches your computer"}</span>

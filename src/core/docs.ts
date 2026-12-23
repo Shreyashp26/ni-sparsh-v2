@@ -46,7 +46,7 @@ export async function writeXlsx(path: string, sheetName: string, rows: string[][
   // Numbers stay numbers so formulas work; everything else stays text. Cells starting with = are text, never formulas.
   ws.addRows(rows.map((r) => r.map((c) => (/^-?\d+(\.\d+)?$/.test(c.trim()) ? Number(c) : /^[=+@-]/.test(c) && !/^-?\d/.test(c) ? `'${c}` : c))));
   if (rows.length) ws.getRow(1).font = { bold: true };
-  ws.columns.forEach((c) => { c.width = 24; });
+  if (rows.length) ws.columns.forEach((c) => { c.width = 24; });
   await wb.xlsx.writeFile(path);
 }
 
