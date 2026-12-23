@@ -9,9 +9,10 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "isolatedModules": true,
+    "jsx": "react-jsx",
     "resolveJsonModule": true,
     "types": ["node"],
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "tests", "scripts", "*.ts", "*.mts"]
+  "include": ["src", "electron", "tests", "scripts", "*.ts", "*.mts"]
 }
