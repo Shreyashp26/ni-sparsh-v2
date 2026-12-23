@@ -1,0 +1,32 @@
+{
+  "name": "rizzy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rizzy: a local voice assistant for macOS with its own brain.",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx scripts/eval-intents.ts",
+    "ask": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "docx": "^9.5.0",
+    "exceljs": "^4.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10",
+    "jszip": "^3.10.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "typescript-eslint": "^8.40.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

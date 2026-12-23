@@ -1,0 +1,278 @@
+[
+ {
+  "say": "open safari",
+  "tool": "open_app",
+  "args": {
+   "name": "safari"
+  }
+ },
+ {
+  "say": "Hey Rizzy open the calendar app",
+  "tool": "open_app",
+  "args": {
+   "name": "calendar"
+  }
+ },
+ {
+  "say": "launch spotify",
+  "tool": "open_app",
+  "args": {
+   "name": "spotify"
+  }
+ },
+ {
+  "say": "open youtube",
+  "tool": "open_url"
+ },
+ {
+  "say": "go to github",
+  "tool": "open_url"
+ },
+ {
+  "say": "open gmail please",
+  "tool": "open_url"
+ },
+ {
+  "say": "take me to linkedin",
+  "tool": "open_url"
+ },
+ {
+  "say": "search for the best laptop under 800 euros",
+  "tool": "web_search",
+  "args": {
+   "query": "the best laptop under 800 euros"
+  }
+ },
+ {
+  "say": "google python tutorial",
+  "tool": "web_search",
+  "args": {
+   "query": "python tutorial"
+  }
+ },
+ {
+  "say": "look up Berlin weather",
+  "tool": "web_search"
+ },
+ {
+  "say": "search youtube for lo-fi beats",
+  "tool": "web_search",
+  "args": {
+   "site": "youtube"
+  }
+ },
+ {
+  "say": "play taylor swift on youtube",
+  "tool": "web_search",
+  "args": {
+   "site": "youtube"
+  }
+ },
+ {
+  "say": "find pizza near me on maps",
+  "tool": "web_search",
+  "args": {
+   "site": "maps"
+  }
+ },
+ {
+  "say": "remind me to call mom in 10 minutes",
+  "tool": "add_reminder",
+  "args": {
+   "text": "Call mom"
+  }
+ },
+ {
+  "say": "remind me at 5pm to send the report",
+  "tool": "add_reminder",
+  "args": {
+   "text": "Send the report"
+  }
+ },
+ {
+  "say": "remind me tomorrow at 9 to pay rent",
+  "tool": "add_reminder",
+  "args": {
+   "text": "Pay rent"
+  }
+ },
+ {
+  "say": "set a reminder to drink water in half an hour",
+  "tool": "add_reminder"
+ },
+ {
+  "say": "set a timer for 20 minutes",
+  "tool": "add_reminder",
+  "args": {
+   "text": "Timer finished"
+  }
+ },
+ {
+  "say": "start a timer for five minutes",
+  "tool": "add_reminder"
+ },
+ {
+  "say": "wake me up at 7am",
+  "tool": "add_reminder",
+  "args": {
+   "text": "Wake up"
+  }
+ },
+ {
+  "say": "what are my reminders",
+  "tool": "list_reminders"
+ },
+ {
+  "say": "show my reminders",
+  "tool": "list_reminders"
+ },
+ {
+  "say": "clear all my reminders",
+  "tool": "clear_reminders"
+ },
+ {
+  "say": "take a screenshot",
+  "tool": "screenshot",
+  "args": {
+   "mode": "screen"
+  }
+ },
+ {
+  "say": "take a screenshot of this window",
+  "tool": "screenshot",
+  "args": {
+   "mode": "window"
+  }
+ },
+ {
+  "say": "capture my screen",
+  "tool": "screenshot"
+ },
+ {
+  "say": "create a word document called meeting notes",
+  "tool": "create_document",
+  "args": {
+   "format": "docx",
+   "title": "Meeting notes"
+  }
+ },
+ {
+  "say": "make a new excel sheet called budget",
+  "tool": "create_document",
+  "args": {
+   "format": "xlsx",
+   "title": "Budget"
+  }
+ },
+ {
+  "say": "start a new spreadsheet",
+  "tool": "create_document",
+  "args": {
+   "format": "xlsx"
+  }
+ },
+ {
+  "say": "copy this page to word",
+  "tool": "page_to_document",
+  "args": {
+   "format": "docx"
+  }
+ },
+ {
+  "say": "save this website into excel",
+  "tool": "page_to_document",
+  "args": {
+   "format": "xlsx"
+  }
+ },
+ {
+  "say": "paste my clipboard into word",
+  "tool": "clipboard_to_document",
+  "args": {
+   "format": "docx"
+  }
+ },
+ {
+  "say": "put the clipboard in excel",
+  "tool": "clipboard_to_document",
+  "args": {
+   "format": "xlsx"
+  }
+ },
+ {
+  "say": "type hello how are you",
+  "tool": "type_text",
+  "args": {
+   "text": "hello how are you"
+  }
+ },
+ {
+  "say": "press enter",
+  "tool": "press_keys",
+  "args": {
+   "keys": "enter"
+  }
+ },
+ {
+  "say": "press command s",
+  "tool": "press_keys",
+  "args": {
+   "keys": "cmd+s"
+  }
+ },
+ {
+  "say": "quit slack",
+  "tool": "quit_app",
+  "args": {
+   "name": "slack"
+  }
+ },
+ {
+  "say": "what time is it",
+  "tool": "tell_time"
+ },
+ {
+  "say": "what's the date today",
+  "tool": "tell_time"
+ },
+ {
+  "say": "tell me a joke",
+  "tool": null
+ },
+ {
+  "say": "why is the sky blue",
+  "tool": null
+ },
+ {
+  "say": "bring up the terminal",
+  "tool": "open_app"
+ },
+ {
+  "say": "I want to open Chrome",
+  "tool": "open_app"
+ },
+ {
+  "say": "fire up VS Code",
+  "tool": "open_app"
+ },
+ {
+  "say": "set an alarm for 6 am",
+  "tool": "add_reminder"
+ },
+ {
+  "say": "timer 10 minutes",
+  "tool": "add_reminder"
+ },
+ {
+  "say": "do I have any reminders",
+  "tool": "list_reminders"
+ },
+ {
+  "say": "hit control c",
+  "tool": "press_keys"
+ },
+ {
+  "say": "shut down spotify",
+  "tool": "quit_app"
+ }
+]
