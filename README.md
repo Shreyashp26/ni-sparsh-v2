@@ -66,7 +66,7 @@ npm run serve                 # background service + local API for Siri and the 
 
 On first real use macOS will ask for Accessibility (typing, keys), Screen Recording (screenshots) and Automation (browser page). Rizzy names the switch when one is missing. The first use of the microphone downloads a speech model (about 80 MB) once; after that voice works offline. Set `RIZZY_OFFICE_APP` to change the office app (default WPS).
 
-Siri: see [docs/SIRI.md](docs/SIRI.md). MCP connector for desktop assistants: see [docs/CLAUDE-CONNECTOR.md](docs/CLAUDE-CONNECTOR.md).
+Siri: see [docs/SIRI.md](docs/SIRI.md). MCP connector for desktop assistants: see [docs/MCP-CONNECTOR.md](docs/MCP-CONNECTOR.md).
 
 ## How it was built
 

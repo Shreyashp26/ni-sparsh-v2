@@ -31,7 +31,7 @@ const textOf = (r: Reply) => ({
 });
 
 /**
- * Lets Claude Desktop or Claude Code use Rizzy. `rizzy_ask` takes a plain sentence; the other tools are Rizzy's own,
+ * Lets any MCP-capable desktop assistant use Rizzy. `rizzy_ask` takes a plain sentence; the other tools are Rizzy's own,
  * one by one. Tools that change things stay waiting until the user says yes to Rizzy: this connector cannot say yes.
  */
 export function createMcpServer(client: RizzyClient): McpServer {
