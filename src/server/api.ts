@@ -28,7 +28,7 @@ type Hooks = {
 };
 
 /**
- * A small HTTP server on the loopback address only. Used by the Rizzy app, the Siri shortcut and the Claude connector.
+ * A small HTTP server on the loopback address only. Used by the Rizzy app, the Siri shortcut and the MCP connector.
  * It rejects: wrong or missing token, a Host header that is not this machine (DNS rebinding), any browser Origin
  * (so a web page cannot talk to it), non-JSON bodies and large bodies.
  */

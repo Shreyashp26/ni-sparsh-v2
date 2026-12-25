@@ -64,7 +64,7 @@ app.whenReady().then(async () => {
   ipcMain.handle("rizzy:ask", async (_e, text: unknown) => agent.handle(String(text ?? "").slice(0, 2000), "user"));
   createWindow();
 
-  // Same local API as `npm run serve`, so Siri and the Claude connector work while the app is open.
+  // Same local API as `npm run serve`, so Siri and the MCP connector work while the app is open.
   try {
     const api = createApi(agent, { token: loadToken(join(home, "token")), port: Number(process.env.RIZZY_PORT ?? 4747) });
     await api.listen();

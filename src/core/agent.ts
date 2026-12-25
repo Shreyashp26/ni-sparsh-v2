@@ -10,7 +10,7 @@ import { ReminderStore, type Reminder } from "./reminders";
 import { looksLikeQuestion, matchRules, type Plan } from "./rules";
 import { toolByName, type ToolCall, type ToolContext } from "./tools";
 
-/** `user` is the person (voice, the app, Siri). `mcp` is another program, such as Claude: it can never say yes for the user. */
+/** `user` is the person (voice, the app, Siri). `mcp` is another program, such as an MCP client: it can never say yes for the user. */
 export type Channel = "user" | "mcp";
 export type Source = "rules" | "ollama" | "gemini" | "system";
 export type Reply = {
@@ -107,7 +107,7 @@ export class Agent {
     return this.remember(text, await this.execute(plan.calls, false, source, plan.reply));
   }
 
-  /** Runs one named tool for another program (the Claude connector). Risky tools wait for the user's yes. */
+  /** Runs one named tool for another program (the MCP connector). Risky tools wait for the user's yes. */
   async runTool(name: string, args: Record<string, unknown>): Promise<Reply> {
     const r = await this.execute([{ tool: name, args }], false, "system");
     this.audit({ via: "mcp", tool: name, pending: r.pending?.summary, ran: r.ran });

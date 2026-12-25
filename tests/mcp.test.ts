@@ -15,7 +15,7 @@ async function connect(client: RizzyClient) {
   return c;
 }
 
-describe("Claude connector", () => {
+describe("MCP connector", () => {
   it("lists rizzy_ask and one tool per Rizzy tool, with the right input", async () => {
     const c = await connect({ ask: async () => reply(), tool: async () => reply() });
     const { tools } = await c.listTools();
@@ -36,7 +36,7 @@ describe("Claude connector", () => {
     await c.callTool({ name: "rizzy_open_url", arguments: { url: "https://example.com" } });
     expect(seen).toEqual([["ask", "open notes"], ["tool", "open_url", { url: "https://example.com" }]]);
   });
-  it("tells Claude it cannot approve things", async () => {
+  it("tells the client it cannot approve things", async () => {
     const c = await connect({ ask: async () => reply(), tool: async () => reply({ say: "I am about to type hi.", pending: { id: "1", summary: "type hi" } }) });
     const r = await c.callTool({ name: "rizzy_type_text", arguments: { text: "hi" } });
     expect((r.content as Array<{ text: string }>)[0].text).toMatch(/cannot approve it/);
